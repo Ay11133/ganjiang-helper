@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17132b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="干将助手">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>干将莫邪助手</title>
+<style>
+:root{color-scheme:dark;--bg:#100e1b;--panel:#201c31;--muted:#b9b3ca;--gold:#ffb44a;--line:#39324e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#39275b 0,transparent 38%),var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:24px 20px 18px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px}.hero{border:1px solid #59456d;border-radius:22px;padding:22px;background:linear-gradient(135deg,#3b2861,#211a36 65%,#151323);box-shadow:0 12px 32px #0005}.hero h1{font-size:29px;margin:8px 0}.hero p{color:#d5cde2;margin:0;line-height:1.6}.tag{display:inline-block;border:1px solid #8c6c91;border-radius:99px;padding:5px 10px;font-size:12px;color:#f6d7a4}
+nav{display:flex;gap:8px;padding:0 14px 14px;overflow:auto;position:sticky;top:0;background:#100e1beF;z-index:5}
+nav button{flex:0 0 auto;background:#262139;color:#d8d1e4;border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-size:14px}
+nav button.active{background:var(--gold);color:#24182b;border-color:var(--gold);font-weight:700}
+main{padding:0 16px 30px;max-width:720px;margin:auto}.panel{display:none}.panel.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.card h2{font-size:19px;margin:0 0 12px}.card h3{font-size:16px;margin:0 0 7px;color:#ffd18b}.muted{color:var(--muted);line-height:1.65;font-size:14px}.action{background:var(--gold);color:#24182b;border:0;border-radius:13px;padding:13px 16px;font-weight:700;font-size:15px;width:100%;margin-top:10px}.secondary{background:#342c48;color:#fff;border:1px solid #514765;border-radius:12px;padding:10px 14px}
+.statrow{display:flex;gap:10px}.stat{flex:1;background:#171426;border-radius:13px;padding:13px}.stat strong{display:block;font-size:23px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+.arena{height:330px;border-radius:15px;border:1px solid #504765;position:relative;overflow:hidden;background-color:#171528;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:28px 28px;touch-action:manipulation}
+.target{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#ffcf72 13% 30%,#ff8c32 32% 62%,#a84627 64%);border:2px solid white;box-shadow:0 0 18px #ff9d3c;transform:translate(-50%,-50%);left:50%;top:50%}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.small{font-size:12px;color:var(--muted)}.pill{font-size:12px;color:#ffd18b;background:#3b2d3e;padding:5px 9px;border-radius:99px}
+ul{padding-left:20px;color:#ded8e9;line-height:1.8}footer{text-align:center;color:#827b91;font-size:11px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">HERO TRAINING COMPANION</div>
+ <div class="hero"><span class="tag">独立训练工具 · V1.0</span><h1>干将莫邪助手</h1><p>练准飞剑 · 熟悉距离 · 理解连招<br>把训练变成习惯，稳稳提升操作判断。</p></div>
+</header>
+<nav id="tabs">
+ <button class="active" data-tab="home">首页</button><button data-tab="aim">瞄准训练</button><button data-tab="combo">技能连招</button><button data-tab="build">出装铭文</button><button data-tab="match">对线攻略</button>
+</nav>
+<main>
+<section class="panel active" id="home">
+ <div class="card"><h2>今日训练计划</h2><div class="statrow"><div class="stat"><strong>5 分钟</strong><span>瞄准练习</span></div><div class="stat"><strong>3 组</strong><span>连招复习</span></div><div class="stat"><strong>1 次</strong><span>复盘对局</span></div></div><button class="action" onclick="showTab('aim')">开始飞剑训练</button></div>
+ <div class="card"><h2>训练重点</h2><ul><li>先观察敌方移动方向，再决定出剑时机。</li><li>保持安全站位，不要为了命中率走到危险位置。</li><li>技能释放后观察结果，复盘预判偏差。</li></ul></div>
+ <div class="card"><h2>使用说明</h2><p class="muted">本工具独立运行，不连接《王者荣耀》，不读取游戏画面或数据，也不提供自动瞄准、透视、自动释放技能等外挂功能。</p></div>
+</section>
+<section class="panel" id="aim">
+ <div class="card"><h2>飞剑预判练习</h2><p class="muted">点击场地中的移动目标，练习观察目标位置与移动趋势。每次点击均计为一次练习命中，用于练习节奏，不代表真实游戏命中率。</p>
+ <div class="row"><span>练习次数 <b id="shots">0</b></span><span class="pill">模拟训练</span><span>点击次数 <b id="hits">0</b></span></div>
+ <div class="arena" id="arena" aria-label="目标练习场"><div class="target" id="target"></div></div>
+ <button class="action" id="moveTarget">目标换位 / 继续练习</button><button class="secondary" id="reset" style="width:100%;margin-top:8px">重置数据</button>
+ </div>
+ <div class="card"><h3>练习方法</h3><p class="muted">不要盯着目标当前所在点不放。试着判断它下一步可能移动到哪里，再提前调整自己的出剑思路。</p></div>
+</section>
+<section class="panel" id="combo">
+ <div class="card"><h2>技能使用思路</h2><h3>远程消耗</h3><p class="muted">观察敌方走位与距离，选择合适飞剑消耗；不要机械地固定连按。</p></div>
+ <div class="card"><h3>近身应对</h3><p class="muted">敌方突进贴近时，优先考虑一技能创造距离，再寻找安全输出机会。</p></div>
+ <div class="card"><h3>强化爆发</h3><p class="muted">使用大招强化飞剑前，先确认目标位置、移动趋势和技能命中条件，避免在目标已改变方向时盲目释放。</p></div>
+ <div class="card"><h3>核心原则</h3><p class="muted">连招顺序要根据距离、敌方控制与位移状态灵活调整。技能细节以游戏当前版本为准。</p></div>
+</section>
+<section class="panel" id="build">
+ <div class="card"><h2>出装思路</h2><h3>法术输出</h3><p class="muted">优先围绕法术攻击与法术穿透构建输出，根据敌方阵容调整装备顺序。</p></div>
+ <div class="card"><h3>生存与容错</h3><p class="muted">如果容易被突进针对，可考虑增加保命装备或调整站位，不要只追求极限伤害。</p></div>
+ <div class="card"><h3>铭文方向</h3><p class="muted">可围绕法术攻击、法术穿透、移速等方向搭配；具体组合应结合版本、个人手感和对局阵容。</p></div>
+ <p class="small">装备名称、属性与推荐会随版本变化，请以游戏内当前版本为准。</p>
+</section>
+<section class="panel" id="match">
+ <div class="card"><h2>对线与团战</h2><h3>面对高机动英雄</h3><p class="muted">预判其位移结束位置，避免过早交出关键技能。</p></div>
+ <div class="card"><h3>面对突进刺客</h3><p class="muted">留意小地图与侧翼，尽量与队友保持保护距离，保留自保手段。</p></div>
+ <div class="card"><h3>面对前排</h3><p class="muted">观察队友控制与敌方防御情况，选择安全时机持续输出。</p></div>
+ <div class="card"><h3>团战站位</h3><p class="muted">利用技能射程进行远程消耗，避免单独走入视野盲区。</p></div>
+</section>
+</main>
+<footer>干将莫邪助手 · 玩家训练工具 · 非官方应用</footer>
+<script>
+const tabs=document.querySelectorAll('nav button');
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+let shots=0,hits=0;const arena=document.getElementById('arena'),target=document.getElementById('target');
+function relocate(){const r=arena.getBoundingClientRect();target.style.left=(12+Math.random()*76)+'%';target.style.top=(12+Math.random()*76)+'%';}
+function count(){shots++;hits++;document.getElementById('shots').textContent=shots;document.getElementById('hits').textContent=hits;relocate();}
+target.addEventListener('click',e=>{e.stopPropagation();count()});
+arena.addEventListener('click',e=>{if(e.target!==target){shots++;document.getElementById('shots').textContent=shots;relocate()}});
+document.getElementById('moveTarget').addEventListener('click',relocate);
+document.getElementById('reset').addEventListener('click',()=>{shots=0;hits=0;document.getElementById('shots').textContent='0';document.getElementById('hits').textContent='0';relocate()});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
